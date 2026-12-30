@@ -19,6 +19,9 @@ jobs:
       - name: if failure
         if: failure()
         run: echo "A previous step in this job failed.please check"
+      - name: success
+        if: success()
+        run: echo " well done Anirudh"
         
   
 
