@@ -1,0 +1,26 @@
+name: Day2_advanced
+
+on: 
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code-checkout
+        uses: actions/checkout@v7
+      - name: build-image
+        run: docker build -t myapp:v1
+      - name: copy image
+        run: docker copy myapp:v1 | gzip > app.tar.gz
+      - name: if failure
+        if: failure()
+        run: echo "A previous step in this job failed.please check"
+        
+  
+
+
+
